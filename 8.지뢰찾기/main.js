@@ -1,6 +1,5 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import MineSweeper from './MineSweeper';
+import store from './store';
 
-new Vue({
-  render: createElement => createElement(MineSweeper)
-}).$mount('#root');
+createApp(MineSweeper).use(store).mount('#root');

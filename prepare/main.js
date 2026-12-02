@@ -1,7 +1,4 @@
-import Vue from 'vue';
-
+import { createApp } from 'vue';
 import NumberBaseball from './NumberBaseball';
 
-new Vue({
-  render: createElement => createElement(NumberBaseball)
-}).$mount('#root');
+createApp(NumberBaseball).mount('#root');

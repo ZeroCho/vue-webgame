@@ -1,6 +1,5 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import Router from './Router';
+import router from './routes';
 
-new Vue({
-  render: createElement => createElement(Router)
-}).$mount('#root');
+createApp(Router).use(router).mount('#root');

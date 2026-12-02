@@ -1,5 +1,4 @@
-import Vue from 'vue';
-
+import { createApp } from 'vue';
 import ResponseCheck from './ResponseCheck';
 
-new Vue(ResponseCheck).$mount('#root');
+createApp(ResponseCheck).mount('#root');

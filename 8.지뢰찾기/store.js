@@ -1,7 +1,5 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 
-Vue.use(Vuex);
 
 export const START_GAME = 'START_GAME';
 export const OPEN_CELL = 'OPEN_CELL';
@@ -51,7 +49,7 @@ const plantMine = (row, cell, mine) => {
   return data;
 };
 
-export default new Vuex.Store({ // import store from './store';
+export default createStore({ // import store from './store';
   state: {
     tableData: [],
     data: {
@@ -136,7 +134,7 @@ export default new Vuex.Store({ // import store from './store';
         if (state.tableData[row][cell] === CODE.NORMAL) {
           openedCount += 1;
         }
-        Vue.set(state.tableData[row], cell, counted.length);
+        state.tableData[row][cell] = counted.length;
       }
       checkAround(row, cell);
       let halted = false;
@@ -151,27 +149,27 @@ export default new Vuex.Store({ // import store from './store';
     },
     [CLICK_MINE](state, { row, cell }) {
       state.halted = true;
-      Vue.set(state.tableData[row], cell, CODE.CLICKED_MINE);
+      state.tableData[row][cell] = CODE.CLICKED_MINE;
     },
     [FLAG_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.MINE) {
-        Vue.set(state.tableData[row], cell, CODE.FLAG_MINE);
+        state.tableData[row][cell] = CODE.FLAG_MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.FLAG);
+        state.tableData[row][cell] = CODE.FLAG;
       }
     },
     [QUESTION_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.FLAG_MINE) {
-        Vue.set(state.tableData[row], cell, CODE.QUESTION_MINE);
+        state.tableData[row][cell] = CODE.QUESTION_MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.QUESTION);
+        state.tableData[row][cell] = CODE.QUESTION;
       }
     },
     [NORMALIZE_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.QUESTION_MINE) {
-        Vue.set(state.tableData[row], cell, CODE.MINE);
+        state.tableData[row][cell] = CODE.MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.NORMAL);
+        state.tableData[row][cell] = CODE.NORMAL;
       }
     },
     [INCREMENT_TIMER](state) {

@@ -26,7 +26,7 @@
         this.$store.commit(INCREMENT_TIMER);
       }, 1000);
     },
-    beforeDestroy() {
+    beforeUnmount() {
       clearTimeout(timer);
     },
     watch: {

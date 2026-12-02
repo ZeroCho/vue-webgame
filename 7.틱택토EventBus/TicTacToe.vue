@@ -28,11 +28,11 @@
     methods: {
       onChangeData() {
         // this.tableData[1][0] = 'X'; 작동하지 않음
-        this.$set(this.tableData[1], 0, 'X'); // Vue.set과 동일
+        this.tableData[1][0] = 'X';
       },
-      onClickTd(rowIndex, cellIndex) {
+      onClickTd({ rowIndex, cellIndex }) {
         console.log(rowIndex, cellIndex);
-        this.$set(this.tableData[rowIndex], cellIndex, this.turn);
+        this.tableData[rowIndex][cellIndex] = this.turn;
 
         let win = false;
         if (this.tableData[rowIndex][0] === this.turn && this.tableData[rowIndex][1] === this.turn && this.tableData[rowIndex][2] === this.turn) {
@@ -72,7 +72,10 @@
       },
     },
     created() {
-      EventBus.$on('clickTd', this.onClickTd);
+      EventBus.on('clickTd', this.onClickTd);
+    },
+    beforeUnmount() {
+      EventBus.off('clickTd', this.onClickTd);
     }
   };
 </script>

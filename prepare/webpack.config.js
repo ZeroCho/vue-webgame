@@ -1,4 +1,4 @@
-const VueLoaderPlugin = require('vue-loader/lib/plugin');
+const { VueLoaderPlugin } = require('vue-loader');
 const path = require('path');
 
 module.exports = {
@@ -7,11 +7,11 @@ module.exports = {
   resolve: {
     extensions: ['.vue', '.js'],
     alias: {
-      vue: 'vue/dist/vue.js'
+      vue: 'vue/dist/vue.esm-bundler.js'
     }
   },
   entry: {
-    app: [path.join(__dirname, 'App.vue')],
+    app: [path.join(__dirname, 'main.js')],
   },
   module: {
     rules: [{

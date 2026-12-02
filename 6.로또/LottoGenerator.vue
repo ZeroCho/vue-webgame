@@ -60,7 +60,7 @@
     mounted() {
       this.showBalls();
     },
-    beforeDestroy() {
+    beforeUnmount() {
       timeouts.forEach((t) => {
         clearTimeout(t);
       });

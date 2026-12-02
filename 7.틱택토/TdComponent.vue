@@ -15,7 +15,7 @@
 
         const rootData = this.$root.$data;
         console.log(rootData);
-        this.$set(rootData.tableData[this.rowIndex], this.cellIndex, rootData.turn);
+        rootData.tableData[this.rowIndex][this.cellIndex] = rootData.turn;
 
         let win = false;
         if (rootData.tableData[this.rowIndex][0] === rootData.turn && rootData.tableData[this.rowIndex][1] === rootData.turn && rootData.tableData[this.rowIndex][2] === rootData.turn) {

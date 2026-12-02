@@ -31,11 +31,11 @@
 
   let interval = null;
   export default {
-    data: {
+    data: () => ({
       imgCoord: rspCoords.바위,
       result: '',
       score: 0,
-    },
+    }),
     computed: {
       computedStyleObject() {
         return {
