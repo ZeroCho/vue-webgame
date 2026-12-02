@@ -12,11 +12,11 @@
   let endTime = 0;
   let timeOut = null;
   export default {
-    data: {
+    data: () => ({
       message: '클릭해서 시작하세요.',
       state: 'waiting',
       result: [],
-    },
+    }),
     methods: {
       onClickScreen() {
         if (this.state === 'waiting') {

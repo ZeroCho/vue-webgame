@@ -1,7 +1,5 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 
-Vue.use(Vuex);
 
 export const CODE = {
   MINE: -7,
@@ -51,7 +49,7 @@ export const QUESTION_CELL = 'QUESTION_CELL';
 export const NORMALIZE_CELL = 'NORMALIZE_CELL';
 export const INCREMENT_TIMER = 'INCREMENT_TIMER';
 
-export default new Vuex.Store({
+export default createStore({
   state: {
     tableData: [],
     data: {
@@ -129,7 +127,7 @@ export default new Vuex.Store({
         if (state.tableData[row][cell] === CODE.NORMAL) { // 내 칸이 닫힌 칸이면 카운트 증가
           openedCount += 1;
         }
-        Vue.set(state.tableData[row], cell, count);
+        state.tableData[row][cell] = count;
       };
       checkAround(row, cell);
       let halted = false;
@@ -144,28 +142,28 @@ export default new Vuex.Store({
       state.result = result;
     },
     [CLICK_MINE](state, { row, cell }) {
-      Vue.set(state.tableData[row], cell, CODE.CLICKED_MINE);
+      state.tableData[row][cell] = CODE.CLICKED_MINE;
       state.halted = true;
     },
     [FLAG_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.MINE) {
-        Vue.set(state.tableData[row], cell, CODE.FLAG_MINE);
+        state.tableData[row][cell] = CODE.FLAG_MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.FLAG);
+        state.tableData[row][cell] = CODE.FLAG;
       }
     },
     [QUESTION_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.FLAG_MINE) {
-        Vue.set(state.tableData[row], cell, CODE.QUESTION_MINE);
+        state.tableData[row][cell] = CODE.QUESTION_MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.QUESTION);
+        state.tableData[row][cell] = CODE.QUESTION;
       }
     },
     [NORMALIZE_CELL](state, { row, cell }) {
       if (state.tableData[row][cell] === CODE.QUESTION_MINE) {
-        Vue.set(state.tableData[row],cell, CODE.MINE);
+        state.tableData[row][cell] = CODE.MINE;
       } else {
-        Vue.set(state.tableData[row], cell, CODE.NORMAL);
+        state.tableData[row][cell] = CODE.NORMAL;
       }
     },
     [INCREMENT_TIMER](state) {

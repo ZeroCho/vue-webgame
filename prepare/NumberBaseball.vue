@@ -25,12 +25,12 @@
     return array;
   };
   export default {
-    data: {
+    data: () => ({
       answer: getNumbers(),
       tries: [],
       value: '',
       result: '',
-    },
+    }),
     methods: {
       onSubmitForm(e) {
         e.preventDefault();

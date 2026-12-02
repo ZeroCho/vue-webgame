@@ -1,6 +1,4 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import LottoGenerator from './LottoGenerator';
 
-new Vue({
-  render: createElement => createElement(LottoGenerator)
-}).$mount('#root');
+createApp(LottoGenerator).mount('#root');

@@ -1,6 +1,5 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import TicTacToe from './TicTacToe';
+import store from './store';
 
-new Vue({
-  render: createElement => createElement(TicTacToe)
-}).$mount('#root');
+createApp(TicTacToe).use(store).mount('#root');

@@ -1,8 +1,5 @@
-import Vue from 'vue';
-import Vuex from 'vuex';
+import { createStore } from 'vuex';
 
-Vue.use(Vuex); // this.$store
-// Vue.use(axios); // this.$axios
 
 export const SET_WINNER = 'SET_WINNER'; // import { SET_WINNER, CLICK_CELL, CHANGE_TURN } from './store';
 export const CLICK_CELL = 'CLICK_CELL';
@@ -10,7 +7,7 @@ export const CHANGE_TURN = 'CHANGE_TURN';
 export const RESET_GAME = 'RESET_GAME';
 export const NO_WINNER = 'NO_WINNER';
 
-export default new Vuex.Store({ // import store from './store';
+export default createStore({ // import store from './store';
   state: {
     tableData: [
       ['', '', ''],
@@ -30,7 +27,7 @@ export default new Vuex.Store({ // import store from './store';
       state.winner = winner;
     },
     [CLICK_CELL](state, { row, cell }) {
-      Vue.set(state.tableData[row], cell, state.turn);
+      state.tableData[row][cell] = state.turn;
     },
     [CHANGE_TURN](state) {
       state.turn = state.turn === 'O' ? 'X' : 'O';

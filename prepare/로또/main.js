@@ -1,5 +1,4 @@
-import Vue from 'vue';
-
+import { createApp } from 'vue';
 import Lotto from './Lotto';
 
-new Vue(Lotto).$mount('#root');
+createApp(Lotto).mount('#root');

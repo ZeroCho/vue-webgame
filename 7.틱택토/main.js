@@ -1,4 +1,4 @@
-import Vue from 'vue';
+import { createApp } from 'vue';
 import TicTacToe from './TicTacToe';
 
-new Vue(TicTacToe).$mount('#root');
+createApp(TicTacToe).mount('#root');

@@ -15,7 +15,7 @@
       onClickTd() {
         if (this.cellData) return;
 
-        EventBus.$emit('clickTd', this.rowIndex, this.cellIndex);
+        EventBus.emit('clickTd', { rowIndex: this.rowIndex, cellIndex: this.cellIndex });
       }
     }
   };

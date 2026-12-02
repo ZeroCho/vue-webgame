@@ -96,11 +96,11 @@
     updated() {
       console.log('updated');
     },
-    beforeDestroy() {
-      console.log('beforeDestroy');
+    beforeUnmount() {
+      console.log('beforeUnmount');
       clearInterval(interval);
     },
-    destroyed() {
+    unmounted() {
       console.log('destroyed');
     },
   };

@@ -68,7 +68,7 @@
     beforeUpdate(...rest) {
       console.log(...rest);
     },
-    beforeDestroy() {
+    beforeUnmount() {
       this.timeouts.forEach(v => {
         clearTimeout(v);
       });

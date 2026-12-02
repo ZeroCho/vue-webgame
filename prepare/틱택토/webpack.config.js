@@ -1,4 +1,4 @@
-const VueLoaderPlugin = require('vue-loader/lib/plugin');
+const { VueLoaderPlugin } = require('vue-loader');
 const path = require('path');
 
 module.exports = {
@@ -8,7 +8,7 @@ module.exports = {
     extensions: ['.vue', '.js'],
   },
   entry: {
-    app: [path.join(__dirname, 'App.vue')],
+    app: [path.join(__dirname, 'main.js')],
   },
   module: {
     rules: [{
@@ -17,7 +17,7 @@ module.exports = {
     }, {
       test: /\.css$/,
       use: [
-        'vue-style-loader',
+        'style-loader',
         {
           loader: 'css-loader',
           options: { importLoaders: 1 }
